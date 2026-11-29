@@ -31,8 +31,8 @@ containerization, orchestration, infrastructure-as-code, CI/CD, and observabilit
 - [Done] Test: kill a worker mid-job, confirm no job loss or duplication
 
 ## Phase 3 — Containerize
-- [ ] Dockerfile for API service
-- [ ] Dockerfile for worker service
+- [Done] Dockerfile for API service
+- [Done] Dockerfile for worker service
 - [ ] docker-compose.yml: API + workers + RabbitMQ + Postgres
 - [ ] Verify full stack starts with one command
 
