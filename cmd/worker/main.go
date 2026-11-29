@@ -96,7 +96,7 @@ func main() {
 		}
 
 		store.UpdateJobStatus(ctx, db, qm.ID, "running")
-		
+
 		var emailJob job.EmailJob
 		if err := json.Unmarshal(qm.Payload, &emailJob); err != nil {
 			fmt.Println("Failed to parse email job:", err)
@@ -109,7 +109,7 @@ func main() {
 			fmt.Printf("Simulating %dms of work on job %s...\n", ms, qm.ID)
 			time.Sleep(time.Duration(ms) * time.Millisecond)
 		}
-		
+
 		if err := job.SendEmail(emailJob); err != nil {
 			retryCount := getRetryCount(msg)
 			fmt.Printf("Failed to send email (attempt %d): %v\n", retryCount+1, err)

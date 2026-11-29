@@ -2,12 +2,17 @@ package queue
 
 import (
 	"fmt"
+	"os"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 )
 
 func Connect() (*amqp.Connection, *amqp.Channel, error) {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/") // Connect to RabbitMQ server
+	url := os.Getenv("RABBITMQ_URL")
+	if url == "" {
+		url = "amqp://guest:guest@localhost:5672/" // default for local development
+	}
+	conn, err := amqp.Dial(url) // Connect to RabbitMQ server
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to connect to RabbitMQ: %w", err)
 	}
