@@ -33,8 +33,8 @@ containerization, orchestration, infrastructure-as-code, CI/CD, and observabilit
 ## Phase 3 — Containerize
 - [Done] Dockerfile for API service
 - [Done] Dockerfile for worker service
-- [ ] docker-compose.yml: API + workers + RabbitMQ + Postgres
-- [ ] Verify full stack starts with one command
+- [Done] docker-compose.yml: API + workers + RabbitMQ + Postgres
+- [Done] Verify full stack starts with one command
 
 ## Phase 4 — Infrastructure as Code
 - [ ] Terraform config to provision a VPS (Hetzner or similar)
