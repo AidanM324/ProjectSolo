@@ -94,7 +94,8 @@ Job already exists: aa48ca9a-f423-40c2-9b07-81182d351286
  
 ### Issue #11 — Killing a worker mid-job
  
-Setup: two workers, each with a simulated processing delay (`WORKER_SIMULATE_DELAY_MS`), 4 jobs submitted with unique idempotency keys, and one worker hard-killed mid-job. TODO-PASTE: state whether real SMTP was used or `WORKER_DRY_RUN=true`, which bypasses SMTP so the test isolates queue behaviour.
+Setup: two workers, each with a simulated processing delay (`WORKER_SIMULATE_DELAY_MS`), 4 jobs submitted with unique idempotency keys, and one worker hard-killed mid-job. 
+The test used real SMTP delivery through Mailtrap.
 
 Results:
  
@@ -128,4 +129,4 @@ Worker hardening done as part of this issue:
 
 ## Author
 
-Aidan Malone — [GitHub](#) · [LinkedIn](#)
+Aidan Malone — [GitHub](https://github.com/AidanM324) · [LinkedIn](https://www.linkedin.com/in/aidan-malone-b5213b301)
