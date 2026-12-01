@@ -35,7 +35,7 @@ engineering roles actually care about.
 
 - [Done] **Phase 1** — Core API + worker logic running locally (Go, RabbitMQ, Postgres)
 - [Done] **Phase 2** — Reliability: retries, dead-letter queue, idempotency keys, crash recovery
-- [ ] **Phase 3** — Containerize everything (Docker + docker-compose)
+- [Done] **Phase 3** — Containerize everything (Docker + docker-compose)
 - [ ] **Phase 4** — Provision infrastructure with Terraform
 - [ ] **Phase 5** — Deploy to Kubernetes (k3s)
 - [ ] **Phase 6** — CI/CD pipeline + Prometheus/Grafana observability
