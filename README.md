@@ -134,7 +134,13 @@ Requires Docker with Docker Compose, and SMTP credentials (for example, a free M
 ```
 docker compose up --build -d
 ```
+### Phase 3 — Killing a containerised worker
 
+Setup: three workers (`docker compose up -d --scale worker=3`), a 20s simulated processing delay, real SMTP delivery through Mailtrap, 6 jobs submitted, and one worker killed with `docker kill` 5 seconds later.
+
+Result: RabbitMQ redelivered the killed worker's unacknowledged job to another worker, and all 6 jobs finished as `done`. The worker was killed before it sent the email, so this does not cover a crash between sending and acking (see the at-least-once note above). Three jobs hit Mailtrap's rate limit and recovered through retries, with retry counts of 3, 1 and 1.
+
+This testing exposed a bug: `retry_count` was never written to Postgres, so it read 0 even for retried jobs, including in earlier test results. The worker now records it.
 4. Submit a job (in Windows PowerShell, use `curl.exe`):
 
 ```

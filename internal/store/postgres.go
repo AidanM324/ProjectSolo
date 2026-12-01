@@ -78,3 +78,12 @@ func GetJobStatus(ctx context.Context, pool *pgxpool.Pool, id string) (string, e
 	}
 	return status, nil
 }
+
+// UpdateRetryCount records how many times a job has been scheduled for retry.
+func UpdateRetryCount(ctx context.Context, pool *pgxpool.Pool, id string, count int) error {
+	_, err := pool.Exec(ctx, "UPDATE jobs SET retry_count = $1, updated_at = now() WHERE id = $2", count, id)
+	if err != nil {
+		return fmt.Errorf("failed to update retry count: %w", err)
+	}
+	return nil
+}

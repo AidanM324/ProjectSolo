@@ -134,6 +134,10 @@ func main() {
 				continue
 			}
 			store.UpdateJobStatus(ctx, db, qm.ID, "failed")
+
+			if err := store.UpdateRetryCount(ctx, db, qm.ID, retryCount+1); err != nil {
+				fmt.Println("Failed to record retry count:", err)
+			}
 			msg.Ack(false) // safe: the retry copy is already in jobs_retry
 			continue
 		}
