@@ -125,7 +125,29 @@ Worker hardening done as part of this issue:
 
 ## Running locally
 
-*(instructions to be added at the end of Phase 3)*
+Requires Docker with Docker Compose, and SMTP credentials (for example, a free Mailtrap inbox).
+
+1. Clone the repository.
+2. Copy `.env.example` to `.env` and fill in the `SMTP_*` values, `DB_USER`, `DB_PASSWORD` and `DB_NAME`. Compose sets the database host, database port and RabbitMQ address itself.
+3. Start the stack:
+
+```
+docker compose up --build -d
+```
+
+4. Submit a job (in Windows PowerShell, use `curl.exe`):
+
+```
+curl -X POST http://localhost:8080/jobs -H "Idempotency-Key: demo-1" -d "@test-job.json"
+```
+
+5. Watch the worker process it:
+
+```
+docker compose logs -f worker
+```
+
+Stop the stack with `docker compose down`. Add `-v` to also delete the database and queue data.
 
 ## Author
 
